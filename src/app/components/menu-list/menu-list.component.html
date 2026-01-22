@@ -1,0 +1,30 @@
+<div class="restaurant-container">
+  <h1>Our Delicious Menu</h1>
+  
+  <div class="search-box">
+    <input 
+      type="text" 
+      [(ngModel)]="searchText" 
+      (input)="filterResults()" 
+      placeholder="Search for your favorite food..." 
+    />
+  </div>
+
+  <div class="menu-grid">
+    <div *ngFor="let item of filteredMenu" class="food-card">
+      <div>
+        <h3>{{ item.name }}</h3>
+        <p class="description" *ngIf="item.description">{{ item.description }}</p>
+      </div>
+      
+      <div class="card-footer">
+        <p class="price">{{ item.price | currency }}</p>
+        <button (click)="addToCart(item)">Add to Order</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="filteredMenu.length === 0" class="no-results">
+    <p>We couldn't find any "{{searchText}}" today. 🍕</p>
+  </div>
+</div>

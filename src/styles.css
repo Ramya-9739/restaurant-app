@@ -1,1 +1,142 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  padding: 0;
+  /* Using a professional online image so it works immediately */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.6)), 
+                    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
+}
+
+.restaurant-container {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+h1 {
+  font-size: 3.5rem;
+  color: #ffca28; /* Golden Yellow */
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  margin-bottom: 30px;
+}
+
+/* Make the search bar look sleek */
+.search-box input {
+  padding: 15px 25px;
+  width: 60%;
+  border-radius: 30px;
+  border: none;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  outline: none;
+}
+
+/* Beautiful Food Cards */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 40px;
+}
+
+.food-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px); /* Frosted glass effect */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  padding: 25px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.food-card h3 {
+  color: #ffca28;
+  margin-top: 0;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+button {
+  background-color: #ffca28;
+  color: #333;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #e5b624;
+  transform: scale(1.05);
+}
+/* Styling for the new descriptions from the Service */
+.description {
+  font-size: 0.95rem;
+  color: #e0e0e0; /* Light grey text */
+  font-style: italic;
+  margin: 10px 0 20px 0;
+  line-height: 1.5;
+}
+
+/* Updated card logic to handle different text lengths */
+.food-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 280px; /* Gives enough room for the description */
+}
+
+/* Keeps the price and button perfectly aligned at the bottom */
+.card-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* --- Added for 12-item layout --- */
+
+.search-box {
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 10;
+}
+
+.description {
+  font-size: 0.95rem;
+  color: #e0e0e0;
+  font-style: italic;
+  margin: 10px 0 20px 0;
+  line-height: 1.5;
+}
+
+.food-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 300px; /* Ensures cards stay even with descriptions */
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.no-results {
+  margin-top: 50px;
+  font-size: 1.5rem;
+  color: #ffca28;
+}
